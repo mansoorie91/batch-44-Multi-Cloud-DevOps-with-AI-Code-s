@@ -1,0 +1,59 @@
+MySQL Installation & Query By Saeed
+====================================
+
+# apt update
+# apt upgrade
+# apt install 
+# apt install mysql-client
+# mysql --version
+# mysql -h database-2.c34o4cuych7v.ap-south-1.rds.amazonaws.com -u admin -p
+
+
+mysql> create database Saeed;
+mysql> SHOW DATABASES;
+mysql> use Saeed;
+
+mysql> create table tutorials_tbl (
+tutorial_id INT NOT NULL AUTO_INCREMENT,
+tutorial_title VARCHAR(100) NOT NULL,
+tutorial_author VARCHAR(40) NOT NULL,
+submission_date DATE,
+PRIMARY KEY ( tutorial_id )
+);
+
+mysql> SHOW TABLES;
+mysql> DROP TABLES tutorials_tbl;
+
+From chatGPT
+mysql> CREATE TABLE employees (
+    id INT PRIMARY KEY,
+    name VARCHAR(50),
+    department VARCHAR(50),
+    salary DECIMAL(10,2),
+    city VARCHAR(50)
+);
+mysql> INSERT INTO employees (id, name, department, salary, city)
+VALUES
+(1, 'Rahul', 'IT', 60000, 'Delhi'),
+(2, 'Priya', 'HR', 50000, 'Mumbai'),
+(3, 'Amit', 'IT', 75000, 'Bangalore'),
+(4, 'Neha', 'Finance', 65000, 'Pune'),
+(5, 'Ravi', 'IT', 55000, 'Delhi');
+Query OK, 5 rows affected (0.06 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM employees;
+
+mysql> SELECT *  FROM employees WHERE salary > 60000;
+
+mysql> SELECT name, salary FROM employees WHERE department = 'IT';
+
+mysql> SELECT * FROM employees ORDER BY salary DESC;
+
+mysql> SELECT AVG(salary) AS average_salary FROM employees;
+
+mysql> SELECT department, COUNT(*) AS employee_count FROM employees GROUP BY department;
+
+mysql> SELECT * FROM employees ORDER BY salary DESC LIMIT 1;
+
+mysql> SELECT DROP employees;
