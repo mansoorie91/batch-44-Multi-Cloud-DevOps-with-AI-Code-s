@@ -133,3 +133,19 @@ vi  installnginx.yaml
   tasks:
     - name: ensure nginx is at the latest version
       apt: name=nginx state=latest
+==============
+*******Nginx install & started the service******
+---
+- hosts: all
+  tasks:
+    - name: Install nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Start nginx directly
+      command: nginx
+
+      args:
+        creates: /run/nginx.pid
